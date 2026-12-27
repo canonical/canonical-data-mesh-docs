@@ -100,6 +100,18 @@ Read `docs/contribute/index.md` first and follow it. In particular:
 - State only what the charm code, README, Terraform modules or tests show. Never
   invent commands, channels, revisions or option values.
 
+## Working in the shell
+
+- Before you edit or commit anything, create the PR branch from the current checkout:
+  `git checkout -b charm-docs-sync/${{ github.run_id }}`. Never commit on the branch
+  that was checked out for you: `create_pull_request` diffs your branch against it, so
+  commits made there are lost.
+- Commit only files under `docs/` and `charm-docs-sync.yaml`, then pass
+  `charm-docs-sync/${{ github.run_id }}` as the `branch` of `create_pull_request`.
+- Use `git -C <dir>` instead of `cd <dir> && ...`. Only the commands in the bash
+  allowlist run; there is no `pip`, `rm`, `make` or network access, so don't try to
+  build the docs or install packages. CI builds and lints the PR.
+
 ## Steps
 
 1. For each charm with new commits, classify every commit:
@@ -131,8 +143,9 @@ Read `docs/contribute/index.md` first and follow it. In particular:
 4. In `charm-docs-sync.yaml`, set `ref` to the manifest `head` for every charm that
    has no `error`. Don't change anything else in that file. Leave a charm's `ref`
    unchanged if it has an `error`.
-5. Call `create_pull_request` once, even when no page needed an edit, so the refs
-   still move forward. Use the title `Sync docs with charm changes up to <YYYY-MM-DD>`
+5. Commit your changes on `charm-docs-sync/${{ github.run_id }}`, then call
+   `create_pull_request` once with that `branch`, even when no page needed an edit, so
+   the refs still move forward. Use the title `Sync docs with charm changes up to <YYYY-MM-DD>`
    (today's date) and a body with:
    - A table with one row per charm: old ref, new ref (short SHAs) and a compare link
      `https://github.com/<repo>/compare/<old>...<new>`.
