@@ -1,0 +1,88 @@
+# Charm documentation sync state, read by .github/workflows/charm-docs-sync.md.
+#
+# For each charm, `ref` is the latest upstream commit whose user-facing changes are
+# fully reflected in these docs. Each run compares `ref` with the head of `branch`
+# and opens a PR that updates the docs and moves `ref` forward.
+#
+# Set `enabled: false` to leave a charm out of the sync (for example while its docs
+# are still drafts). Before enabling it, set `ref` to the commit the docs match.
+charms:
+  superset-k8s:
+    repo: canonical/superset-k8s-operator
+    branch: main
+    enabled: true
+    # mcp: export tool-call metrics via the existing statsd pipeline (#146), 2026-10-05.
+    # The next commit (f6b4bc4) replaced the Grafana dashboard the docs still describe.
+    ref: e1ea03673e11a8f664d1b5bd4368755c5309fbcb
+    docs:
+      - docs/tutorials/superset
+      - docs/how-to/superset
+      - docs/reference/superset
+      - docs/explanation/superset
+
+  datahub-k8s:
+    repo: canonical/datahub-k8s-operator
+    branch: main
+    enabled: true
+    # fix: charmhub listing issues (#42), 2026-09-03.
+    # The next commit (ffd48d1) added the all-Kubernetes Terraform product module.
+    ref: 1efadd36146b8fe145c457062aef868f53cc3d62
+    docs:
+      - docs/tutorials/datahub
+      - docs/how-to/datahub
+      - docs/reference/datahub
+      - docs/explanation/datahub
+
+  datahub-mcp-k8s:
+    repo: canonical/datahub-mcp-k8s-operator
+    branch: main
+    enabled: true
+    # ci: ignore APM config/instructions/skills files for integration tests (#14), 2026-11-24.
+    ref: 48519b7c1b2805d0dd4ff88c6244ee0400e40cab
+    docs:
+      - docs/how-to/datahub/deploy-the-mcp-server.md
+      - docs/reference/datahub/mcp-server.md
+
+  airbyte-k8s:
+    repo: canonical/airbyte-k8s-operator
+    branch: main
+    enabled: true
+    # fix: add the Temporal host to no-proxy when a proxy is set (#73), 2026-10-14.
+    # The next commit (fce864c) added the PostgreSQL relations and connector manager.
+    ref: c51995725e766423311b9ed6cdcd56f8aa2dd7fd
+    docs:
+      - docs/tutorials/airbyte
+      - docs/how-to/airbyte
+      - docs/reference/airbyte
+      - docs/explanation/airbyte
+
+  trino-k8s:
+    repo: canonical/trino-k8s-operator
+    branch: main
+    enabled: false # Docs are drafts.
+    ref: null
+    docs:
+      - docs/tutorials/trino
+      - docs/how-to/trino
+      - docs/reference/trino
+      - docs/explanation/trino
+
+  ranger-k8s:
+    repo: canonical/ranger-k8s-operator
+    branch: main
+    enabled: false # Docs are drafts.
+    ref: null
+    docs:
+      - docs/tutorials/ranger
+      - docs/how-to/ranger
+      - docs/reference/ranger
+      - docs/explanation/ranger
+
+# Solution-level pages that any charm change may also need to touch.
+shared_docs:
+  - docs/index.md
+  - docs/reference/components.md
+  - docs/reference/requirements.md
+  - docs/reference/architecture.md
+  - docs/release-notes/index.md
+  - docs/how-to/deploy-the-data-mesh.md
