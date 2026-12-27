@@ -1,5 +1,25 @@
 {
   "entries": {
+    "canonical/copilot-collections/skills/documentation-diataxis@main": {
+      "repo": "canonical/copilot-collections/skills/documentation-diataxis",
+      "version": "main",
+      "sha": "481cc93be04a30c2918537a0087e9f81d4e0f0bf"
+    },
+    "canonical/copilot-collections/skills/documentation-structure@main": {
+      "repo": "canonical/copilot-collections/skills/documentation-structure",
+      "version": "main",
+      "sha": "481cc93be04a30c2918537a0087e9f81d4e0f0bf"
+    },
+    "canonical/copilot-collections/skills/documentation-style@main": {
+      "repo": "canonical/copilot-collections/skills/documentation-style",
+      "version": "main",
+      "sha": "481cc93be04a30c2918537a0087e9f81d4e0f0bf"
+    },
+    "canonical/copilot-collections/skills/documentation-verify@main": {
+      "repo": "canonical/copilot-collections/skills/documentation-verify",
+      "version": "main",
+      "sha": "481cc93be04a30c2918537a0087e9f81d4e0f0bf"
+    },
     "github/gh-aw-actions/setup@v1.4.8": {
       "repo": "github/gh-aw-actions/setup",
       "version": "v1.4.8",

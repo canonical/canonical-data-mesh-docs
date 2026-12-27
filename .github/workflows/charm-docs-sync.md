@@ -34,6 +34,11 @@ tools:
       - canonical/trino-k8s-operator
       - canonical/ranger-k8s-operator
   bash: [git, gh, cat, ls, find, grep, head, tail, wc, jq, sed, sort, uniq, diff]
+skills:
+  - canonical/copilot-collections/skills/documentation-verify@main
+  - canonical/copilot-collections/skills/documentation-style@main
+  - canonical/copilot-collections/skills/documentation-diataxis@main
+  - canonical/copilot-collections/skills/documentation-structure@main
 steps:
   - name: Prepare upstream charm changes
     run: python3 .github/charm-docs-sync/prepare.py
@@ -111,10 +116,23 @@ Read `docs/contribute/index.md` first and follow it. In particular:
    `docs` paths, then `shared_docs`) and check whether the docs already reflect it;
    people sometimes update the docs by hand. Edit only what is missing, stale or
    wrong.
-3. In `charm-docs-sync.yaml`, set `ref` to the manifest `head` for every charm that
+3. If you edited any page, review your own changes before opening the PR, using
+   `git diff` to scope each review to the pages you touched:
+   - `documentation-verify`: check every claim you added or changed against the
+     charm source. The source of truth is the charm clones under
+     `/tmp/gh-aw/charm-sync/repos/`, not this repository.
+   - `documentation-style`: check your wording against the Canonical style guide.
+     The MyST syntax guide can't be fetched (no network); follow the existing pages.
+   - `documentation-diataxis` and `documentation-structure`: only when you added a
+     page or moved content between sections.
+
+   Fix what these reviews find in the lines you changed. Don't restyle text you
+   didn't otherwise need to touch. Put anything you couldn't resolve under
+   **Needs human review** in the PR body.
+4. In `charm-docs-sync.yaml`, set `ref` to the manifest `head` for every charm that
    has no `error`. Don't change anything else in that file. Leave a charm's `ref`
    unchanged if it has an `error`.
-4. Call `create_pull_request` once, even when no page needed an edit, so the refs
+5. Call `create_pull_request` once, even when no page needed an edit, so the refs
    still move forward. Use the title `Sync docs with charm changes up to <YYYY-MM-DD>`
    (today's date) and a body with:
    - A table with one row per charm: old ref, new ref (short SHAs) and a compare link
@@ -130,7 +148,7 @@ Read `docs/contribute/index.md` first and follow it. In particular:
      - [ ] Have you updated `CHANGELOG.md` with relevant non-documentation file changes?
      - [x] Have you updated the documentation for this change?
      ```
-5. For every PR in `open_prs`, call `close_pull_request` with that `pull_request_number`,
+6. For every PR in `open_prs`, call `close_pull_request` with that `pull_request_number`,
    with `depends-on` set to the `output_id` returned by `create_pull_request`, and the
    comment: "Superseded by a newer charm docs sync, which covers these upstream
    changes and any newer ones:
