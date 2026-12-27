@@ -11,8 +11,6 @@ charms:
     repo: canonical/superset-k8s-operator
     branch: main
     enabled: true
-    # mcp: export tool-call metrics via the existing statsd pipeline (#146), 2026-10-05.
-    # The next commit (f6b4bc4) replaced the Grafana dashboard the docs still describe.
     ref: e1ea03673e11a8f664d1b5bd4368755c5309fbcb
     docs:
       - docs/tutorials/superset
@@ -24,8 +22,6 @@ charms:
     repo: canonical/datahub-k8s-operator
     branch: main
     enabled: true
-    # fix: charmhub listing issues (#42), 2026-09-03.
-    # The next commit (ffd48d1) added the all-Kubernetes Terraform product module.
     ref: 1efadd36146b8fe145c457062aef868f53cc3d62
     docs:
       - docs/tutorials/datahub
@@ -37,7 +33,6 @@ charms:
     repo: canonical/datahub-mcp-k8s-operator
     branch: main
     enabled: true
-    # ci: ignore APM config/instructions/skills files for integration tests (#14), 2026-11-24.
     ref: 48519b7c1b2805d0dd4ff88c6244ee0400e40cab
     docs:
       - docs/how-to/datahub/deploy-the-mcp-server.md
@@ -47,8 +42,6 @@ charms:
     repo: canonical/airbyte-k8s-operator
     branch: main
     enabled: true
-    # fix: add the Temporal host to no-proxy when a proxy is set (#73), 2026-10-14.
-    # The next commit (fce864c) added the PostgreSQL relations and connector manager.
     ref: c51995725e766423311b9ed6cdcd56f8aa2dd7fd
     docs:
       - docs/tutorials/airbyte
