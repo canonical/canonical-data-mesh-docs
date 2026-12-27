@@ -33,7 +33,7 @@ tools:
       - canonical/airbyte-k8s-operator
       - canonical/trino-k8s-operator
       - canonical/ranger-k8s-operator
-  bash: [git, gh, cat, ls, find, grep, head, tail, wc, jq, sed, sort, uniq, diff]
+  bash: [git, gh, python3, cat, ls, find, grep, head, tail, wc, jq, sed, sort, uniq, diff]
 skills:
   - canonical/copilot-collections/skills/documentation-verify@main
   - canonical/copilot-collections/skills/documentation-style@main
