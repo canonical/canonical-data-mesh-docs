@@ -7,6 +7,11 @@ description: >-
 on:
   schedule: weekly on monday
   workflow_dispatch:
+  # TEMPORARY test trigger: revert this commit before merging.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  activation-context: current
 permissions:
   contents: read
   pull-requests: read
@@ -35,6 +40,7 @@ steps:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 safe-outputs:
+  staged: true # TEMPORARY: preview only, revert before merging.
   create-pull-request:
     title-prefix: "[charm-docs-sync] "
     labels: [charm-docs-sync, documentation]
