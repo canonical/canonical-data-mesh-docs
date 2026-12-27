@@ -27,6 +27,10 @@ juju add-model datahub-k8s microk8s --config workload-storage=microk8s-hostpath
 
 The machine host needs the OpenSearch kernel parameters described in the {ref}`tutorial <tutorial-datahub-environment-setup>`.
 
+## Deploy everything on Kubernetes (optional)
+
+The [`terraform/product/all_k8s`](https://github.com/canonical/datahub-k8s-operator/tree/main/terraform/product/all_k8s) module is a variant of the product module in which every charm is a Kubernetes charm, so the data platform needs no machine cloud. It deploys PostgreSQL and OpenSearch in a data platform model (`data_platform_model_uuid`) and Kafka, which runs in KRaft mode without ZooKeeper, in the DataHub model (`k8s_model_uuid`). Create two Kubernetes models on the same cloud instead of the machine model, and set the module inputs as described in its README. Use the same data platform modes, `external_hostname`, and SSO options as below.
+
 ## Choose a data platform mode
 
 The product module supports two modes, controlled by the offer URL variables:

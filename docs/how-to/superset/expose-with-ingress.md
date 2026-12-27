@@ -41,6 +41,8 @@ Traefik serves each application at `<MODEL>-<APPLICATION>.<YOUR_DOMAIN>`, so Sup
 juju run traefik-k8s/leader show-external-endpoints
 ```
 
+The charm marks the session cookie as `Secure` only when the ingress publishes an `https://` URL, so browsers send it back over HTTPS only.
+
 ## Using the Nginx Ingress Integrator
 
 This provider creates a Kubernetes ingress resource against a controller already running in the cluster. On MicroK8s, enable the built-in one:

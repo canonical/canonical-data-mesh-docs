@@ -48,6 +48,6 @@ juju run grafana/0 -m cos get-admin-password
 juju status -m cos
 ```
 
-Open Grafana on port 3000 of its unit address and log in as `admin`. The **Superset Metrics** dashboard is provisioned automatically and shows availability, dashboard and chart load times, SQL Lab query timings, worker status, and log panels for the UI, worker, and beat applications.
+Open Grafana on port 3000 of its unit address and log in as `admin`. The **Superset / Health, Availability & Performance** dashboard is provisioned automatically and shows service health, availability indicators, server-side timings, worker status, MCP tool calls, and error logs for the UI, worker, and MCP applications.
 
 For what each metric and alert means, see {ref}`Observability <reference-superset-observability>`.

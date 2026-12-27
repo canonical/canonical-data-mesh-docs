@@ -6,7 +6,7 @@ This guide describes how to deploy Superset with the Terraform modules shipped i
 
 Two modules are available:
 
-- [`terraform/charm`](https://github.com/canonical/superset-k8s-operator/tree/main/terraform/charm) - a **charm module** that deploys one `superset-k8s` application. A deployment is three applications of the same charm, so use it as a building block in your own Terraform solution by instantiating it once per `charm-function`, all three naming the same signing keys secret.
+- [`terraform/charm`](https://github.com/canonical/superset-k8s-operator/tree/main/terraform/charm) - a **charm module** that deploys one `superset-k8s` application. A deployment is three applications of the same charm, plus an optional fourth for MCP, so use it as a building block in your own Terraform solution by instantiating it once per `charm-function`, all naming the same signing keys secret.
 - [`terraform/product`](https://github.com/canonical/superset-k8s-operator/tree/main/terraform/product) - a **product module** that deploys the full solution into one Kubernetes model in one `terraform apply`: the UI, worker, and beat applications, PostgreSQL and Redis, Traefik with TLS from self-signed certificates, and the signing keys secret. It can optionally deploy an OAuth external IdP integrator for SSO and an SMTP integrator for alerts and reports, and relate the UI to an existing Trino catalog offer.
 
 ## Prerequisites
@@ -55,6 +55,17 @@ Set the `oauth_external_idp_integrator_config` input with at least `client_id` a
 ## Enable alerts and reports (optional)
 
 Set the `smtp_integrator_config` input with at least `host` and `smtp_sender`. The module deploys the integrator and relates it to all three applications. Add `ALERT_REPORTS` to `feature-flags` in `superset.config`, and set `external-url` in `superset_worker.config` to the URL recipients open from the emails. See {ref}`Enable alerts and reports <how-to-superset-enable-alerts-and-reports>`.
+
+## Deploy the MCP server (optional)
+
+Set the `superset_mcp` input to deploy the `mcp` application as a fourth application. It uses the module's PostgreSQL, Redis, signing keys secret, and Traefik ingress, and once `external_hostname` is set it is served at `<MODEL>-<MCP_APP_NAME>.example.com`. Set `external-url` in `superset_mcp.config` to the URL of the UI.
+
+Configure exactly one identity source, because the application blocks with neither or both, and the module rejects any other combination:
+
+- `mcp-dev-username` in `superset_mcp.config`, or in `superset.config`, which `mcp` inherits. It authenticates every call as that Superset user and is meant for development only.
+- `mcp_oauth_external_idp_integrator_config`, which takes the same inputs as `oauth_external_idp_integrator_config`. The module deploys a second integrator for `mcp`, because the integrator's `oauth` endpoint accepts a single relation.
+
+With the default Google endpoints, list `<MCP_INGRESS_URL>/auth/callback` as an authorized redirect URI on the OAuth client. See {ref}`Deploy the MCP server <how-to-superset-deploy-the-mcp-server>`.
 
 ## Bring your own dependencies (optional)
 

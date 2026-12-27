@@ -6,7 +6,7 @@
 
 | Requirement | Version |
 |---|---|
-| Juju | 3.4 or later |
+| Juju | 3.6 or later |
 | Kubernetes | A cluster supported by Juju, with a default storage class |
 | Superset workload | Selected by the charm track, for example `6/stable` for the Superset 6 series (packaged as a [rock](https://documentation.ubuntu.com/rockcraft/en/stable/) and attached as the `superset-image` resource) |
 

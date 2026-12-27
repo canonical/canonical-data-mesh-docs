@@ -11,7 +11,7 @@ charms:
     repo: canonical/superset-k8s-operator
     branch: main
     enabled: true
-    ref: e1ea03673e11a8f664d1b5bd4368755c5309fbcb
+    ref: cb9973c77ed071b7969b6762c053b2cff4afc4dc
     docs:
       - docs/tutorials/superset
       - docs/how-to/superset
@@ -22,7 +22,7 @@ charms:
     repo: canonical/datahub-k8s-operator
     branch: main
     enabled: true
-    ref: 1efadd36146b8fe145c457062aef868f53cc3d62
+    ref: 2970c3406cbd23146e5aa884246b5bea67b4974c
     docs:
       - docs/tutorials/datahub
       - docs/how-to/datahub
@@ -42,7 +42,7 @@ charms:
     repo: canonical/airbyte-k8s-operator
     branch: main
     enabled: true
-    ref: c51995725e766423311b9ed6cdcd56f8aa2dd7fd
+    ref: fce864c1564c2b4d4ff10ba30a41d6ce3e3fbacc
     docs:
       - docs/tutorials/airbyte
       - docs/how-to/airbyte

@@ -13,6 +13,14 @@ expose-with-ingress
 enable-google-oauth
 ```
 
+## Connectors
+
+```{toctree}
+:maxdepth: 1
+
+manage-postgresql-connectors
+```
+
 ## Observability
 
 ```{toctree}
