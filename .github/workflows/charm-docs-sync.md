@@ -45,11 +45,10 @@ steps:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 safe-outputs:
-  staged: true # TEMPORARY: preview only, revert before merging.
   create-pull-request:
     title-prefix: "[charm-docs-sync] "
     labels: [charm-docs-sync, documentation]
-    base-branch: main
+    base-branch: docs-update-agent # TEMPORARY: test PRs target this branch; revert to main before merging.
     allowed-files:
       - "docs/**"
       - charm-docs-sync.yaml
