@@ -16,6 +16,9 @@ permissions:
   contents: read
   pull-requests: read
   copilot-requests: write
+engine:
+  id: copilot
+  model: sonnet
 strict: true
 timeout-minutes: 45
 network:
