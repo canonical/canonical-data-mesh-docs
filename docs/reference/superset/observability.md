@@ -28,15 +28,16 @@ Superset's REST API metrics follow the pattern `superset_<ApiClass>_<endpoint>_<
 
 ## Grafana dashboard
 
-The `grafana-dashboard` relation ships the **Superset Metrics** dashboard with these panels:
+The `grafana-dashboard` relation ships the **Superset / Health, Availability & Performance** dashboard, organised in these rows:
 
-| Group | Panels |
+| Row | Panels |
 |---|---|
-| Metrics | Is Superset up?, rate of all Superset events, dashboard loads, chart data loads |
-| SQL Lab | SQL Lab query execution time, time to fetch SQL Lab results |
-| Timings | Time to load charts, time to get dashboard dataset |
-| Workers | Worker count and availability, derived from `celery_worker_up` |
-| Logs | Separate panels for UI, worker, and beat logs |
+| Service health | Selected scrape targets, Celery workers online versus reported, Celery worker status by hostname |
+| Availability indicators | Superset activity, dashboard API requests, chart data API requests, MCP tool calls per second, MCP tool calls grouped by category |
+| Performance | Server-side timings, dashboard and chart components, SQL Lab execution and fetching, chart data by Juju unit |
+| Additional latency series | Exporter summary quantiles per series |
+| Active HTTP availability | HTTP probe status and duration, which need live probes |
+| Error logs | Separate panels for UI, worker, and MCP errors |
 
 The dashboard filters on Juju topology, so it works per model, application, and unit.
 

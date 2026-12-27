@@ -11,7 +11,7 @@
 | Container | `superset`, the same container every charm function uses |
 | Port | 5008 |
 | Transport | Streamable HTTP, stateless by default (no MCP session between requests) |
-| Juju | 3.4 or later |
+| Juju | 3.6 or later |
 
 The `external-url` configuration option must name the public URL of the Superset UI application. Tools that generate links back into Superset build them from it; without it, they fall back to an unreachable `http://localhost:5008`.
 
@@ -109,7 +109,7 @@ Fronting Google, the workload validates tokens and exchanges authorization codes
 
 ## Observability
 
-Like the other three applications, `mcp` exposes `metrics-endpoint` and `logging`. Its metrics use the `superset_mcp_*` namespace, over the same StatsD-exporter pipeline described in {ref}`Observability <reference-superset-observability>`, and the `grafana-dashboard` relation adds three panels specific to it: **MCP tool calls - actions per second (all tools)**, **MCP tool calls, grouped by category**, and **MCP errors**.
+Like the other three applications, `mcp` exposes `metrics-endpoint` and `logging`. Its metrics use the `superset_mcp_*` namespace, over the same StatsD-exporter pipeline described in {ref}`Observability <reference-superset-observability>`, and the `grafana-dashboard` relation adds three panels specific to it to the **Superset / Health, Availability & Performance** dashboard: **MCP tool calls - actions per second (all tools)**, **MCP tool calls, grouped by category**, and **MCP errors**.
 
 ## Generated reference on Charmhub
 

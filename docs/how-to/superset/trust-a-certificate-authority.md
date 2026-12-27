@@ -39,6 +39,22 @@ Reference it from the **Advanced** > **Other** > **Engine Parameters** field of 
 The path is managed by the charm. It is re-created whenever the certificate is renewed or the pod is respawned, and removed when the `certificates` relation is broken. Treat it as read-only.
 ```
 
+## Connect to a TLS-enabled Kyuubi endpoint
+
+[Kyuubi](https://charmhub.io/kyuubi-k8s) serves its JDBC endpoint over the Thrift binary protocol and enables TLS on it once it is integrated with a certificate provider. Integrate Superset with the same certificate provider as Kyuubi, as described above, then use the `hive+tls` driver in the SQLAlchemy URI of the database connection:
+
+```text
+hive+tls://<USER>:<PASSWORD>@<HOST>:10009/<DATABASE>
+```
+
+The driver accepts three optional query parameters:
+
+| Parameter | Default | Purpose |
+|---|---|---|
+| `ssl_cert` | System trust store | Path to a PEM bundle to verify the server against. |
+| `check_hostname` | `true` | Set to `false` when connecting through a name the server certificate does not carry, such as a Kubernetes `Service` DNS name. |
+| `ssl_verify` | `true` | Set to `false` to skip certificate verification entirely. |
+
 ## Verify
 
 Confirm the CA is present in the workload container:
